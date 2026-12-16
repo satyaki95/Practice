@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Products</h1>
+        <section class="product-grid">
+        <% products.forEach(function(item) { %>
+        <article class="product-card">
+          <div class="card-header">
+            <span class="category"><%= item.category %></span>
+            <span class="rating">★ <%= item.rating %></span>
+          </div>
+          <h2><%= item.name %></h2>
+          <p class="brand"><%= item.brand %></p>
+          <p class="description"><%= item.description %></p>
+          <div class="card-footer">
+            <strong class="price">₹<%= item.price %></strong>
+            <span class="stock"><%= item.stock %> in stock</span>
+          </div>
+        </article>
+        <% }); %>
+      </section>
+    </main>
+  </body>
+</html>
