@@ -37,6 +37,9 @@ class StudentController {
     try {
       const { name } = req.query;
       const studentByName = await student.findOne({ name, deleted: false });
+      if (!studentByName) {
+        return res.status(404).json({ message: "Student not found" });
+      }
       res.status(200).json(studentByName);
     } catch (error) {
       res.status(400).json({ message: error.message });
