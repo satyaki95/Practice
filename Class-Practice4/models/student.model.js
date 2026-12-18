@@ -19,6 +19,14 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    toggleStatus: {
+      type: Boolean,
+      default: true,
+    },
+    deleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

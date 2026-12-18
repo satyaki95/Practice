@@ -11,8 +11,8 @@ class StudentController {
 
       const newStudent = new student({ name, email, phone, city });
 
-      await newStudent.save();
-      res.status(201).json(newStudent);
+      const { deleted, toggleStatus, ...studentData } = await newStudent.save();
+      res.status(201).json(studentData);
     } catch (error) {
       res.status(400).json({ message: error.message });
     }
@@ -20,8 +20,54 @@ class StudentController {
 
   async getAllStudents(req, res) {
     try {
-      const students = await student.find();
+      const students = await student.find(
+        {
+          toggleStatus: true,
+          deleted: false,
+        },
+        { deleted: 0, toggleStatus: 0 },
+      );
       res.status(200).json(students);
+    } catch (error) {
+      res.status(400).json({ message: error.message });
+    }
+  }
+
+  async getStudentByName(req, res) {
+    try {
+      const { name } = req.query;
+      const studentByName = await student.findOne({ name });
+      res.status(200).json(studentByName);
+    } catch (error) {
+      res.status(400).json({ message: error.message });
+    }
+  }
+
+  async deleteStudent(req, res) {
+    try {
+      const { id } = req.params;
+      const deleteStudentData = await student.findById(id);
+      if (deleteStudentData.deleted) {
+        return res.status(400).json({ message: "Student already deleted" });
+      }
+      deleteStudentData.deleted = true;
+      await deleteStudentData.save();
+
+      res.status(200).json({
+        message: "Student deleted successfully",
+      });
+    } catch (error) {
+      res.status(400).json({ message: error.message });
+    }
+  }
+
+  async toggleStudentStatus(req, res) {
+    try {
+      const { id } = req.params;
+      const studentToToggle = await student.findById(id, { deleted: 0 });
+      studentToToggle.toggleStatus = !studentToToggle.toggleStatus;
+      await studentToToggle.save();
+      res.status(200).json(studentToToggle);
     } catch (error) {
       res.status(400).json({ message: error.message });
     }
