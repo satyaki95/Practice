@@ -36,7 +36,7 @@ class StudentController {
   async getStudentByName(req, res) {
     try {
       const { name } = req.query;
-      const studentByName = await student.findOne({ name });
+      const studentByName = await student.findOne({ name, deleted: false });
       res.status(200).json(studentByName);
     } catch (error) {
       res.status(400).json({ message: error.message });
