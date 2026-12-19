@@ -1,6 +1,7 @@
 const student = require("../models/student.model");
 
 class StudentController {
+  // Create a new student
   async createStudent(req, res) {
     try {
       const { name, email, phone, city } = req.body;
@@ -18,6 +19,7 @@ class StudentController {
     }
   }
 
+  // Get all students (excluding deleted and toggled off)
   async getAllStudents(req, res) {
     try {
       const students = await student.find(
@@ -33,6 +35,7 @@ class StudentController {
     }
   }
 
+  // Get a student by name
   async getStudentByName(req, res) {
     try {
       const { name } = req.query;
@@ -46,6 +49,7 @@ class StudentController {
     }
   }
 
+  // Delete a student by ID (soft delete)
   async deleteStudent(req, res) {
     try {
       const { id } = req.params;
@@ -64,10 +68,14 @@ class StudentController {
     }
   }
 
+  // Toggle the status of a student by ID
   async toggleStudentStatus(req, res) {
     try {
       const { id } = req.params;
-      const studentToToggle = await student.findById(id, { deleted: 0 });
+      const studentToToggle = await student.findOne(
+        { _id: id, deleted: false },
+        { deleted: 0 },
+      );
       studentToToggle.toggleStatus = !studentToToggle.toggleStatus;
       await studentToToggle.save();
       res.status(200).json(studentToToggle);
