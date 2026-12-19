@@ -2,8 +2,8 @@ require("dotenv").config();
 const express = require("express");
 const app = express();
 const PORT = process.env.PORT;
-const ConnectDB = require("./config/db.config.js");
-const studentRoutes = require("./routes/student.route.js");
+const ConnectDB = require("./src/config/db.config.js");
+const studentRoutes = require("./src/routes/student.route.js");
 
 ConnectDB();
 
