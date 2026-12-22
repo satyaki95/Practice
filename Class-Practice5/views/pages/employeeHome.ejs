@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Manager</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <%- include("../layout/navbar.ejs") %>
+
+    <main class="app-page flex-grow-1">
+      <section class="home-hero">
+        <div class="container py-5 py-lg-6">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <span class="eyebrow">Employee management</span>
+              <h1 class="display-4 fw-bold mt-3">Keep your team organized.</h1>
+              <p class="lead text-secondary mt-3">
+            Manage employee information in one place. Add, view, update, and
+            organize employee records quickly and efficiently.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <a class="btn btn-primary px-4" href="/api/employeeList">View employees</a>
+                <a class="btn btn-outline-primary px-4" href="/api/add">Add employee</a>
+              </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+              <div class="hero-panel">
+                <div class="hero-panel-label">Team workspace</div>
+                <div class="hero-panel-title">People, organized.</div>
+                <div class="hero-panel-bars"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5">
+        <div class="section-heading mb-4">
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="h3 mt-2">Everything you need to manage employees</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <div class="feature-icon">01</div>
+                <h3 class="h5 mt-4">View employee records</h3>
+                <p class="text-secondary mb-0">
+                  Browse employee profiles and find important information in a
+                  clear, organized view.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <div class="feature-icon">02</div>
+                <h3 class="h5 mt-4">Keep details organized</h3>
+                <p class="text-secondary mb-0">
+                  Maintain names, contact details, cities, and other employee
+                  information from a central application.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <div class="feature-icon">03</div>
+                <h3 class="h5 mt-4">Manage with confidence</h3>
+                <p class="text-secondary mb-0">
+                  Use a simple interface to support everyday employee
+                  administration and keep records up to date.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <%- include("../layout/footer.ejs") %>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
